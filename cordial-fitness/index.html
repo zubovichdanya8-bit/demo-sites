@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Cordial Fitness: халал фитнес-клуб в Алматы</title>
+<meta name="description" content="Отдельные залы для мужчин и женщин, намазхана, единоборства и кроссфит. Мамыр-7, 21.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:wght@800&family=Fira+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&text=%E2%82%B8&display=swap">
+<style>
+:root{--k:#101214;--w:#fff;--g:#eceef0;--m:#575e66;--a:#101214;--oak:#c99a5b;--pad:clamp(20px,4.4vw,68px)}
+.hall-m{--a:#1c49c8}.hall-w{--a:#0f6b4a}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px;background:#fff}
+body{font:400 18px/1.5 "Fira Sans",system-ui,sans-serif;color:var(--k);overflow-x:clip;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer;text-align:left}
+a{color:inherit;text-decoration:none}img{display:block}
+h1,h2,.x{font-family:"Fira Sans Extra Condensed","Oswald",sans-serif;font-weight:800;text-transform:uppercase;line-height:.9;letter-spacing:-.005em}
+h2{font-size:clamp(50px,7.6vw,122px);line-height:.97}
+:focus-visible{outline:3px solid var(--oak);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 30px;background:var(--a);color:#fff;font-weight:600;transition:background .35s}
+.btn:hover{background:var(--k);box-shadow:inset 0 0 0 2px #fff}
+.note{background:var(--k);color:#b4bac1;text-align:center;font-size:13px;padding:6px 14px}
+header{position:sticky;top:0;z-index:20;height:64px;padding:0 var(--pad);display:flex;align-items:center;gap:28px;background:#fff}
+.logo{font:800 27px/1 "Fira Sans Extra Condensed",sans-serif;text-transform:uppercase;margin-right:auto;white-space:nowrap}
+nav{display:flex;gap:26px}nav a{padding:8px 0;border-bottom:3px solid transparent;transition:border-color .25s}nav a:hover,nav a.on{border-color:var(--a)}
+.lang{display:flex;background:var(--g)}
+.lang button{min-width:52px;height:42px;text-align:center;font-weight:600;font-size:16px}
+.lang [aria-pressed=true]{background:var(--k);color:#fff}
+
+/* вход: две двери */
+:lang(kk) .hero h1{font-size:12.6vw}
+.hero{display:flex;flex-direction:column;min-height:max(620px,calc(100vh - 95px));min-height:max(620px,calc(100svh - 95px))}
+.hero h1{font-size:11.1vw;line-height:.94;text-wrap:balance;padding:22px var(--pad) 0;white-space:nowrap}
+.sub{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 40px;padding:14px var(--pad) 22px;font-size:clamp(17px,1.5vw,22px)}
+.sub b{font-weight:600}
+.doors{flex:1;display:flex;min-height:360px}
+.door{position:relative;flex:1;overflow:hidden;background:var(--k);transition:flex .7s cubic-bezier(.2,.9,.2,1)}
+.door img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s}
+.door::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#101214e0,#10121433 62%);transition:background .4s}
+.door button{position:absolute;inset:0;z-index:2;width:100%;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:30px var(--pad)}
+.door:last-child button{align-items:flex-start;padding-left:40px}
+.door strong{font-size:clamp(46px,6.3vw,100px);white-space:nowrap}
+.door span{margin-top:16px;padding:12px 20px;background:#fff;color:var(--k);font-weight:600}
+.door:hover{flex:1.12}.door.sel{flex:1.25}.door.sel::after{background:linear-gradient(0deg,var(--a),transparent 82%)}
+.door button:focus-visible{outline-offset:-8px}
+.seam{flex:none;width:96px;background:var(--k);position:relative}
+.seam svg{position:absolute;inset:0;width:100%;height:100%}
+
+.facts{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:24px 40px;padding:40px var(--pad);background:var(--a);color:#fff;transition:background .35s}
+.facts b{display:block;font-size:22px;font-weight:600}.facts span{opacity:.86}
+
+/* секции */
+.sec{padding:110px var(--pad)}
+.fight{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(30px,5vw,80px)}
+.fight h2{grid-column:1/-1}
+.row{border-top:2px solid var(--k)}.row:last-of-type{border-bottom:2px solid var(--k)}
+.row button{width:100%;display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:13px 0 11px;transition:color .25s,padding .3s}
+.row .x{font-size:clamp(36px,4.3vw,68px)}
+.row .pr{font-size:20px;font-weight:600;white-space:nowrap}
+.row button:hover,.row.sel button{color:var(--c)}.row.sel button{padding-left:14px}
+.row>div{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s}.row.sel>div{grid-template-rows:1fr}
+.row>div>div{overflow:hidden}.row p{padding:0 14px 20px;color:var(--m)}.row img{display:none}
+.fight{--c:var(--a)}body:not([class*=hall]) .fight{--c:#8a5a16}
+.view{position:sticky;top:88px;height:min(680px,calc(100vh - 120px));overflow:hidden;background:var(--k)}
+.view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}.view img.on{opacity:1}
+.more{grid-column:1/-1;color:var(--m);max-width:46em}
+
+/* намазхана */
+.namaz{position:relative;background:var(--k);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:600px}
+.namaz>svg{width:100%;height:100%;min-height:300px}
+.namaz div{padding:90px var(--pad) 90px clamp(30px,5vw,80px);align-self:center}
+@media(min-width:901px){.namaz h2{font-size:clamp(44px,6vw,98px)}}
+.namaz p{font-size:20px;color:#cbd0d6;margin-top:26px;max-width:28em}
+
+/* цены */
+.cost{background:var(--g)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:50px 0 24px}
+.two>div{background:#fff;padding:34px clamp(22px,3vw,44px) 30px}
+.two .x{font-size:min(7.1vw,112px);white-space:nowrap;margin-top:60px}
+.two p{font-size:20px}:lang(kk) .two .x{font-size:min(5.9vw,94px)}
+.small{font-size:16px;color:var(--m)}
+
+/* заявка */
+.go{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,7vw,120px)}
+.go dl{margin:44px 0 30px}.go dt{color:var(--m);margin-top:20px}.go dd{margin:2px 0 0;font-size:21px;font-weight:500}
+.under{border-bottom:2px solid var(--a)}
+form{background:var(--a);color:#fff;padding:clamp(24px,3.4vw,50px);transition:background .35s;align-self:start}
+label{display:block;font-weight:500;margin-bottom:20px}
+input,select{display:block;width:100%;height:58px;margin-top:8px;padding:0 16px;border:0;border-radius:0;background:#fff;color:var(--k)}
+form .btn{width:100%;background:#fff;color:var(--k)}form .btn:hover{background:var(--k);color:#fff}
+footer{padding:24px var(--pad) 32px;color:var(--m);font-size:15px;border-top:1px solid #d5d9dd}
+.lost{display:none!important}
+
+@media(max-width:900px){nav{display:none}
+  .fight,.go,.namaz{grid-template-columns:minmax(0,1fr)}.view{display:none}
+  .row img{display:block;width:100%;height:58vw;object-fit:cover;margin-bottom:22px}.row img.lost{display:none}
+  .namaz>svg{height:210px;min-height:0}.namaz div{padding:56px var(--pad) 76px}
+  .facts{grid-template-columns:1fr 1fr}
+}
+@media(max-width:700px){
+  .sec{padding:76px var(--pad)}h2{font-size:13.2vw;overflow-wrap:break-word}:lang(kk) h2{font-size:12.2vw}
+  .hero h1{font-size:21vw;line-height:.96;white-space:normal;padding-top:12px}:lang(kk) .hero h1{font-size:24vw}
+  .sub{padding:14px var(--pad) 18px}
+  .doors{flex-direction:column;min-height:540px}.seam{width:100%;height:64px}
+  .door button,.door:last-child button{padding:20px var(--pad)}
+  .door strong{font-size:14.5vw}.door span{margin-top:12px;padding:10px 16px}
+  .door.sel{flex:1.35}
+  .row .x{font-size:11.4vw;white-space:normal}.row .pr{font-size:17px}.row.sel button{padding-left:0}.row p{padding-left:0}
+  .two{grid-template-columns:1fr}.two .x{font-size:15.5vw;margin-top:28px}:lang(kk) .two .x{font-size:12.8vw}
+  .lang button{min-width:46px}.logo{font-size:23px}header{gap:12px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="horn"><path d="M50 50V31C50 12 22 8 17 25c-3 12 11 19 18 11 4-5 0-12-6-10"/><path d="M50 31C50 12 78 8 83 25c3 12-11 19-18 11-4-5 0-12 6-10"/></g>
+<symbol id="orn" viewBox="0 0 100 100"><g fill="none" stroke="#fff" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"><use href="#horn"/><use href="#horn" transform="rotate(180 50 50)"/><path d="M31 50h38"/></g><path fill="#fff" d="M50 38l12 12-12 12-12-12zM20 41l9 9-9 9-9-9zM80 41l9 9-9 9-9-9zM50-7l7 7-7 7-7-7zM50 93l7 7-7 7-7-7z"/></symbol>
+<pattern id="p96" width="96" height="96" patternUnits="userSpaceOnUse"><use href="#orn" width="96" height="96"/></pattern>
+<pattern id="p64" width="64" height="64" patternUnits="userSpaceOnUse"><use href="#orn" width="64" height="64"/></pattern>
+<pattern id="p150" width="150" height="150" patternUnits="userSpaceOnUse"><use href="#orn" width="150" height="150"/></pattern>
+</defs></svg>
+<div class="note" id="note" data-t="note"></div>
+<header>
+  <a class="logo" href="#home">Cordial Fitness</a>
+  <nav><a href="#fight" data-t="nFight"></a><a href="#cost" data-t="nCost"></a><a href="#go" data-t="nGo"></a></nav>
+  <div class="lang" role="group" aria-label="Тіл / Язык"><button data-l="kz">Қаз</button><button data-l="ru">Рус</button></div>
+</header>
+<main>
+<section class="hero" id="home">
+  <h1 data-t="h1"></h1>
+  <div class="sub"><span data-t="sub"></span><b data-t="first"></b></div>
+  <div class="doors">
+    <div class="door" data-hall="m"><img data-src="men" alt=""><button><strong class="x" data-t="men"></strong><span></span></button></div>
+    <div class="seam" aria-hidden="true"><svg><rect width="100%" height="100%" id="seam"/></svg></div>
+    <div class="door" data-hall="w"><img data-src="women" alt=""><button><strong class="x" data-t="women"></strong><span></span></button></div>
+  </div>
+</section>
+<div class="facts"><div><b data-t="f1"></b><span data-t="f1s"></span></div><div><b data-t="f2"></b><span data-t="f2s"></span></div><div><b data-t="f3"></b><span data-t="f3s"></span></div><div><b>Kaspi Red</b><span data-t="f4s"></span></div></div>
+
+<section class="sec fight" id="fight">
+  <h2 data-t="hFight"></h2><div id="rows"></div><div class="view" id="view" aria-hidden="true"></div>
+  <p class="more" data-t="more"></p>
+</section>
+
+<section class="namaz"><svg aria-hidden="true"><rect width="100%" height="100%" fill="url(#p150)"/></svg><div><h2 data-t="hNamaz"></h2><p data-t="pNamaz"></p></div></section>
+
+<section class="sec cost" id="cost">
+  <h2 data-t="hCost"></h2>
+  <div class="two"><div><p data-t="c1"></p><div class="x" data-t="c1s"></div></div><div><p data-t="c2"></p><div class="x" data-t="c2s"></div></div></div>
+  <p class="small" data-t="cNote"></p>
+</section>
+
+<section class="sec go" id="go">
+  <div><h2 data-t="hGo"></h2>
+    <dl><dt data-t="aT"></dt><dd data-t="aD"></dd><dt data-t="mT"></dt><dd data-t="mD"></dd><dt data-t="tT"></dt><dd data-t="tD"></dd><dt data-t="pT"></dt><dd><a class="under" href="tel:+77072159660">+7 707 215 96 60</a></dd></dl>
+    <a class="btn" target="_blank" rel="noopener" href="https://2gis.kz/almaty/firm/70000001033460706" data-t="gis"></a></div>
+  <form id="form">
+    <label><span data-t="q1"></span><input name="name" required autocomplete="given-name"></label>
+    <label><span data-t="q2"></span><select name="hall" id="hall" required><option value=""></option><option value="m"></option><option value="w"></option></select></label>
+    <label><span data-t="q3"></span><select name="what" id="what"></select></label>
+    <button class="btn" data-t="send"></button>
+  </form>
+</section>
+</main>
+<footer data-t="foot"></footer>
+<script>
+// ---------- данные клуба: меняется только этот блок ----------
+const PHONE = "77072159660";
+const PHOTO = {men:"photo-1544033527-b192daee1f5b", women:"photo-1771270786606-f5a0e57db762"};
+const SPORT = [ // русский, казахский, цена, описание рус., описание каз., фото
+  ["Дзюдо","Дзюдо",20000,"Броски и захваты в кимоно.","Кимономен лақтыру және ұстау тәсілдері.","photo-1659137834052-7360235e9db5"],
+  ["Бокс","Бокс",20000,"Удары, защита и работа на мешке.","Соққы, қорғаныс және қапшықпен жұмыс.","photo-1588906467706-71866f81f975"],
+  ["Таэквондо","Таэквондо",20000,"Техника ног, быстрота и растяжка.","Аяқ техникасы, жылдамдық және созылу.","photo-1514050566906-8d077bae7046"],
+  ["Джиу-джитсу","Джиу-джитсу",20000,"Борьба в партере и болевые приёмы.","Жердегі күрес және ауырту тәсілдері.","photo-1676220672943-5100a727ba36"],
+  ["ММА","ММА",14000,"Ударная техника и борьба вместе.","Соққы техникасы мен күрес бірге.","photo-1785353122535-f823b49818f3","from"],
+  ["Айкидо","Айкидо",20000,"Уход от атаки и контроль соперника.","Шабуылдан жалтару және қарсыласты бақылау.","photo-1603210185246-b1662978ea37"],
+  ["Кроссфит","Кроссфит",20000,"Сила и выносливость в одном занятии.","Бір жаттығуда күш пен төзімділік.","photo-1784798228092-659924b1a15b"]
+];
+const T = {ru:{
+  note:"Пробный набросок, не официальный сайт клуба. Фото для примера", nFight:"Секции", nCost:"Цены", nGo:"Контакты",
+  h1:"Каждому свой зал", sub:"Мужчины и женщины тренируются отдельно. Выберите, куда идёте вы.", first:"Первый халал фитнес-клуб Казахстана",
+  men:"Мужской зал", women:"Женский зал", pick:"Выбрать", bookm:"Записаться в мужской зал", bookw:"Записаться в женский зал",
+  f1:"Залы раздельные", f1s:"для мужчин и женщин", f2:"Намазхана", f2s:"прямо в клубе", f3:"Пн–Сб 07:00–22:00", f3s:"воскресенье выходной", f4s:"можно оформить покупку",
+  hFight:"Единоборства и кроссфит", more:"Ещё в клубе занимаются грэпплингом, муай-тай, карате, пилатесом, стретчингом и танцами. Расписание подскажут в WhatsApp.",
+  hNamaz:"Намаз не придётся откладывать", pNamaz:"В клубе есть намазхана. Приходите на тренировку в удобное время и молитесь спокойно.",
+  hCost:"Абонемент в зал", c1:"На месяц", c1s:"от 12 000 ₸", c2:"На год", c2s:"от 200 000 ₸", cNote:"Цены взяты из 2ГИС. Точные условия и действующие предложения подскажут в клубе.",
+  hGo:"Ждём вас в Мамыре", aT:"Адрес", aD:"Мамыр-7, дом 21, первый этаж", mT:"Метро", mD:"«Бауыржан Момышулы», 9 минут пешком", tT:"Часы работы", tD:"Понедельник–суббота, 07:00–22:00", pT:"Телефон и WhatsApp", gis:"Маршрут в 2ГИС",
+  q1:"Как вас зовут", q2:"Какой зал", q3:"Что интересует", gym:"Абонемент в зал", choose:"Выберите зал", send:"Отправить в WhatsApp", foot:"Набросок сайта для Cordial Fitness, Алматы", from:n=>"от "+n,
+  msg:(n,h,w)=>`Здравствуйте! Меня зовут ${n}. Хочу записаться в Cordial Fitness, ${h.toLowerCase()}. Интересует: ${w.toLowerCase()}.`, blocked:"Здесь фото заблокированы. Откройте сайт в Chrome, там они появятся"
+},kz:{
+  note:"Бұл сынақ нұсқасы, клубтың ресми сайты емес. Суреттер үлгі ретінде берілген", nFight:"Секциялар", nCost:"Бағалар", nGo:"Байланыс",
+  h1:"Әркімге өз залы", sub:"Ерлер мен әйелдер бөлек жаттығады. Өз залыңызды таңдаңыз.", first:"Қазақстандағы тұңғыш халал фитнес-клуб",
+  men:"Ерлер залы", women:"Әйелдер залы", pick:"Таңдау", bookm:"Ерлер залына жазылу", bookw:"Әйелдер залына жазылу",
+  f1:"Залдар бөлек", f1s:"ерлер мен әйелдерге", f2:"Намазхана", f2s:"клубтың ішінде", f3:"Дс–Сб 07:00–22:00", f3s:"жексенбі демалыс", f4s:"арқылы рәсімдеуге болады",
+  hFight:"Жекпе-жек және кроссфит", more:"Клубта грэпплинг, муай-тай, карате, пилатес, стретчинг және би сабақтары да бар. Кестені WhatsApp арқылы біліңіз.",
+  hNamaz:"Намазды кейінге қалдырмайсыз", pNamaz:"Клубта намазхана бар. Ыңғайлы уақытта жаттығып, намазыңызды алаңсыз оқисыз.",
+  hCost:"Залға абонемент", c1:"Бір айға", c1s:"12 000 ₸-ден", c2:"Бір жылға", c2s:"200 000 ₸-ден", cNote:"Бағалар 2ГИС-тен алынды. Нақты шарттары мен жеңілдіктерін клубтан біліңіз.",
+  hGo:"Мамырда күтеміз", aT:"Мекенжай", aD:"Мамыр-7, 21-үй, бірінші қабат", mT:"Метро", mD:"«Бауыржан Момышұлы» бекеті, жаяу 9 минут", tT:"Жұмыс уақыты", tD:"Дүйсенбі–сенбі, 07:00–22:00", pT:"Телефон және WhatsApp", gis:"2ГИС-тегі бағыт",
+  q1:"Атыңыз кім", q2:"Қай зал", q3:"Не қызықтырады", gym:"Залға абонемент", choose:"Залды таңдаңыз", send:"WhatsApp-қа жіберу", foot:"Cordial Fitness сайтының нобайы, Алматы", from:n=>n+"-ден",
+  msg:(n,h,w)=>`Сәлеметсіз бе! Менің атым ${n}. Cordial Fitness клубына жазылғым келеді, ${h.toLowerCase()}. Қызықтырады: ${w.toLowerCase()}.`, blocked:"Мұнда суреттер бұғатталған. Сайтты Chrome арқылы ашыңыз"
+}};
+// --------------------------------------------------------------
+const $ = id => document.getElementById(id), $$ = s => [...document.querySelectorAll(s)];
+const el = (t, s, c) => { const e = document.createElement(t); if (s) e.textContent = s; if (c) e.className = c; return e; };
+const pic = (p, w) => p.startsWith("photo-") ? `https://images.unsplash.com/${p}?auto=format&fit=crop&w=${w}&q=75` : p;
+const nb = s => s.replace(/(\d) (?=\d|₸)/g, "$1\u00a0");
+let L = /[?&]kz\b/.test(location.search) ? "kz" : "ru", hall = "", act = 0, lost = 0;
+const photo = (i, src) => { i.alt = ""; i.onerror = () => { i.classList.add("lost"); if (++lost === 2) paint(); }; i.src = src; };
+$$("[data-src]").forEach(i => photo(i, pic(PHOTO[i.dataset.src], 1500)));
+
+const rows = SPORT.map((s, i) => {
+  const r = el("div", "", "row"), b = el("button"), n = el("span", "", "x"), p = el("span", "", "pr"), w = el("div"), inn = el("div"), im = el("img"), d = el("p"), big = el("img");
+  b.append(n, p); inn.append(d, im); w.append(inn); r.append(b, w); $("rows").append(r); $("view").append(big);
+  photo(im, pic(s[5], 900)); photo(big, pic(s[5], 1300));
+  b.onclick = () => show(i); b.onmouseenter = () => matchMedia("(hover:hover) and (min-width:901px)").matches && show(i);
+  return {r, b, n, p, d, big};
+});
+function show(i) { act = i; rows.forEach((x, j) => { x.r.classList.toggle("sel", i === j); x.b.setAttribute("aria-expanded", i === j); x.big.classList.toggle("on", i === j); }); }
+show(0);
+
+function pickHall(h) { hall = h; document.body.className = "hall-" + h; $("hall").value = h; paint(); }
+$$(".door").forEach(d => d.querySelector("button").onclick = () => hall === d.dataset.hall ? $("go").scrollIntoView() : pickHall(d.dataset.hall));
+$("hall").onchange = e => e.target.value && pickHall(e.target.value);
+
+function paint() {
+  const t = T[L]; document.documentElement.lang = L === "kz" ? "kk" : "ru";
+  $$("[data-t]").forEach(e => e.textContent = nb(t[e.dataset.t]));
+  if (lost > 1) $("note").textContent = t.blocked;
+  $$(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === L));
+  $$(".door").forEach(d => { const on = d.dataset.hall === hall; d.classList.toggle("sel", on); const b = d.querySelector("button"); b.setAttribute("aria-pressed", on); b.querySelector("span").textContent = on ? t["book" + hall] : t.pick; });
+  rows.forEach((x, i) => { const s = SPORT[i], n = nb(s[2].toLocaleString("ru-RU").replace(/\s/g, " ") + " ₸"); x.n.textContent = s[L === "kz" ? 1 : 0]; x.p.textContent = s[6] ? t.from(n) : n; x.d.textContent = s[L === "kz" ? 4 : 3]; });
+  const o = $("hall").options; o[0].textContent = t.choose; o[1].textContent = t.men; o[2].textContent = t.women;
+  const w = $("what"), keep = Math.max(w.selectedIndex, 0); w.replaceChildren(el("option", t.gym), ...SPORT.map(s => el("option", s[L === "kz" ? 1 : 0]))); w.selectedIndex = keep;
+}
+$$(".lang button").forEach(b => b.onclick = () => { L = b.dataset.l; paint(); try { history.replaceState(null, "", location.pathname + (L === "kz" ? "?kz" : "") + location.hash); } catch (e) {} });
+paint();
+const seam = () => $("seam").setAttribute("fill", innerWidth <= 700 ? "url(#p64)" : "url(#p96)"); seam(); addEventListener("resize", seam);
+
+$("form").onsubmit = e => { e.preventDefault(); const f = new FormData(e.target), t = T[L]; window.open("https://wa.me/" + PHONE + "?text=" + encodeURIComponent(t.msg(f.get("name").trim(), t[f.get("hall") === "w" ? "women" : "men"], f.get("what"))), "_blank", "noopener"); };
+
+const secs = $$("section[id]"), navs = $$("nav a"); let busy = false;
+const move = () => { busy = false; let at = ""; secs.forEach(s => { if (s.getBoundingClientRect().top <= innerHeight * .4) at = s.id; }); if (scrollY + innerHeight >= document.documentElement.scrollHeight - 4) at = "go"; navs.forEach(a => a.classList.toggle("on", a.hash === "#" + at)); };
+addEventListener("scroll", () => { if (!busy) { busy = true; requestAnimationFrame(move); } }, {passive: true}); move();
+$$('a[href^="#"]').forEach(a => a.addEventListener("click", e => { e.preventDefault(); document.querySelector(a.getAttribute("href")).scrollIntoView(); }));
+</script>
+</body>
+</html>

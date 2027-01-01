@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>King Fitness: зал до полуночи в Шугыле</title>
+<meta name="description" content="Фитнес-клуб на Коктерек, 141. 1200 м², три этажа, сауна в каждом абонементе. По будням с 06:00 до полуночи.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Unbounded:wght@400;600;700&display=swap">
+<style>
+:root{--y:#ffe417;--ink:#16131c;--plum:#241b33;--fog:#f3f0f7;--mute:#6a6277;--soft:#c9bfd8;--pad:clamp(20px,5vw,76px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:68px;background:var(--ink)}
+body{font:400 17px/1.5 "Golos Text",system-ui,sans-serif;color:#fff;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+img,video{display:block}
+h1,h2,h3{font-family:Unbounded,sans-serif;font-weight:600;line-height:1.14;text-wrap:balance}
+h2{font-size:clamp(28px,4.3vw,60px)}
+:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+.pill{background:var(--y);color:var(--ink);border-radius:.55em;padding:.02em .32em .08em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border-radius:28px;background:var(--y);color:var(--ink);font-weight:600;transition:transform .15s,background .2s}
+.btn:hover{background:#fff}.btn:active{transform:scale(.97)}
+.note{background:#000;color:#a79fb3;text-align:center;font-size:13px;padding:6px 14px}
+
+header{position:sticky;top:0;z-index:20;height:68px;margin-bottom:-68px;padding:0 var(--pad);display:flex;align-items:center;gap:32px;transition:background .3s}
+header.solid{background:var(--ink)}
+.logo{font:700 17px Unbounded,sans-serif;margin-right:auto;white-space:nowrap}
+nav{display:flex;gap:28px}nav a{padding:10px 0;opacity:.85}nav a:hover,nav a.on{opacity:1}
+nav a.on{box-shadow:inset 0 -3px var(--y)}
+header .btn{min-height:42px;padding:0 20px;font-size:16px}
+
+/* первый экран: часы */
+.hero{position:relative;min-height:max(660px,calc(100vh - 31px));min-height:max(660px,calc(100svh - 31px));display:flex;flex-direction:column;justify-content:flex-end;padding:96px var(--pad) 40px;overflow:hidden;isolation:isolate}
+.sky{position:absolute;inset:0;z-index:-1;background:var(--plum)}
+.sky img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s}
+.sky img.on{opacity:1}
+.sky::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#16131cf5 6%,#16131cb0 44%,#16131c40 78%,#16131c99);}
+.tint{position:absolute;inset:0;mix-blend-mode:soft-light;transition:background .9s;z-index:1}
+.hero h1{font-size:clamp(23px,2.9vw,42px);font-weight:600}
+.time{font:700 clamp(84px,21vw,330px)/.92 Unbounded,sans-serif;letter-spacing:-.045em;margin:10px 0 20px -.05em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.say{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between;min-height:92px}
+.say p{font-size:clamp(18px,1.65vw,24px);line-height:1.4;max-width:30em}
+.say b{font-weight:600}
+.dial{margin-top:26px}
+.dial input{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;background:none;cursor:grab;touch-action:pan-y}
+.dial input:active{cursor:grabbing}
+.dial input::-webkit-slider-runnable-track{height:10px;border-radius:5px;background:linear-gradient(90deg,#ffffff38 var(--o),var(--y) var(--o) var(--c),#ffffff38 var(--c))}
+.dial input::-moz-range-track{height:10px;border-radius:5px;background:linear-gradient(90deg,#ffffff38 var(--o),var(--y) var(--o) var(--c),#ffffff38 var(--c))}
+.dial input::-webkit-slider-thumb{-webkit-appearance:none;width:42px;height:42px;margin-top:-16px;border-radius:50%;background:#fff;border:11px solid var(--ink);box-shadow:0 0 0 3px #fff}
+.dial input::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:11px solid var(--ink);box-shadow:0 0 0 3px #fff}
+.ticks{display:flex;justify-content:space-between;font-size:15px;color:#ddd5e8;padding:0 12px;font-variant-numeric:tabular-nums}
+.when{display:flex;gap:8px;margin-bottom:10px}
+.seg button{min-height:44px;padding:0 18px;border-radius:22px;background:#ffffff26}
+.seg button[aria-pressed=true]{background:#fff;color:var(--ink);font-weight:600}
+
+/* калькулятор */
+.calc{background:var(--fog);color:var(--ink);padding:110px var(--pad)}
+.calc .grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);margin-top:54px;align-items:start}
+.calc h3{font-size:19px;margin-bottom:16px}
+.types{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:38px}
+.types button{text-align:left;padding:20px;border-radius:20px;background:#fff;min-height:112px;transition:background .2s,color .2s}
+.types b{display:block;font-size:20px;font-weight:600;margin-bottom:4px}.types span{color:var(--mute)}
+.types [aria-pressed=true]{background:var(--ink);color:#fff}.types [aria-pressed=true] span{color:var(--soft)}
+.terms{display:flex;flex-wrap:wrap;gap:8px}
+.terms button{min-height:50px;padding:0 20px;border-radius:25px;background:#fff;font-weight:500}
+.terms [aria-pressed=true]{background:var(--ink);color:#fff}
+.terms button:disabled{background:none;color:#a59daf;box-shadow:inset 0 0 0 1px #d5cedd;cursor:not-allowed}
+.ticket{background:var(--y);border-radius:30px;padding:clamp(24px,2.8vw,40px);position:sticky;top:92px}
+.ticket .what{font-weight:600;font-size:18px}
+.ticket .sum{font:700 clamp(40px,4.7vw,70px)/1 Unbounded,sans-serif;letter-spacing:-.04em;margin:18px 0 8px;white-space:nowrap}
+.ticket .per{font-size:18px}
+.save{display:inline-block;background:var(--ink);color:var(--y);border-radius:12px;padding:6px 14px;margin-top:14px;font-weight:500}
+.ticket ul{list-style:none;padding:0;margin:26px 0;border-top:2px dashed #16131c55}
+.ticket li{display:flex;justify-content:space-between;gap:20px;padding:12px 0;border-bottom:1px solid #16131c26}
+.ticket li b{font-weight:600;text-align:right}
+.ticket .btn{width:100%;background:var(--ink);color:#fff}.ticket .btn:hover{background:#3b2f52}
+.small{font-size:15px;color:var(--mute);margin-top:26px;max-width:44em}
+
+/* клуб */
+.club{padding:110px var(--pad)}
+.tiles{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:minmax(150px,17vw);gap:14px;margin-top:54px}
+.tile{position:relative;border-radius:26px;overflow:hidden;background:var(--plum);display:flex;align-items:flex-end;padding:24px}
+.tile img,.tile video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile p{position:relative;font:600 clamp(18px,1.9vw,28px)/1.5 Unbounded,sans-serif}
+.t1{grid-column:span 7;grid-row:span 2}.t2{grid-column:span 5}.t3{grid-column:span 5}.t4{grid-column:span 4}.t5{grid-column:span 8}
+.t5{background:var(--y);color:var(--ink);align-items:center}.t5 p{font-size:clamp(22px,3vw,44px);line-height:1.15}
+
+/* женский */
+.lady{position:relative;background:#4b2a86;padding:110px var(--pad);display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,100px);align-items:center}
+.lady p{font-size:19px;margin:22px 0 30px;max-width:32em;color:#e6dcf7}
+.moves{list-style:none;padding:0;font:600 clamp(24px,3.3vw,46px)/1 Unbounded,sans-serif}
+.moves li{padding:.5em 0;border-top:1px solid #ffffff3d}.moves li:last-child{border-bottom:1px solid #ffffff3d}
+
+/* контакты */
+.find{padding:110px var(--pad) 60px}
+.find dl{display:grid;grid-template-columns:repeat(3,1fr);gap:26px 40px;margin:50px 0 40px}
+.find dt{color:var(--soft);margin-bottom:6px}.find dd{margin:0;font-size:clamp(19px,1.7vw,24px);line-height:1.4;font-weight:500}
+.find .row{display:flex;flex-wrap:wrap;gap:12px}
+.btn.line{background:none;color:#fff;box-shadow:inset 0 0 0 2px #ffffff80}.btn.line:hover{background:#ffffff1f}
+footer{padding:24px var(--pad) 32px;color:#8f869d;font-size:15px}
+.nofoto{background:radial-gradient(circle at 70% 20%,#7a3fd0,transparent 55%),radial-gradient(circle at 10% 90%,#ff7a2e,transparent 50%),var(--plum)!important}
+.lost{display:none!important}
+
+@media(max-width:900px){nav{display:none}
+  .calc .grid,.lady{grid-template-columns:1fr}.ticket{position:static}
+  .tiles{grid-auto-rows:minmax(170px,40vw)}.tile{grid-column:span 6}.t1,.t5{grid-column:1/-1}.t1{grid-row:span 2}
+  .t4{grid-column:1/-1}
+}
+@media(max-width:600px){
+  .calc,.club,.lady,.find{padding-top:76px;padding-bottom:76px}
+  h2{line-height:1.34}.time{font-size:24.5vw}.say{display:block}.say .btn{margin-top:18px;width:100%}.say p{min-height:5.6em}
+  .hero{padding-bottom:26px}.ticks span:nth-child(even){display:none}
+  .types button{padding:16px;min-height:118px}.types b{font-size:17px}.types span{font-size:15px;line-height:1.35;display:block}
+  .terms button{padding:0 16px}.tile{padding:16px;border-radius:20px}.find dl{grid-template-columns:1fr}
+  .tile p{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="note" id="note">Пробный набросок, не официальный сайт клуба. Фото и видео для примера</div>
+<header id="top">
+  <a class="logo" href="#home">King Fitness</a>
+  <nav><a href="#calc">Абонемент</a><a href="#club">Клуб</a><a href="#lady">Женщинам</a><a href="#find">Контакты</a></nav>
+  <a class="btn" data-msg="Здравствуйте! Хочу прийти в King Fitness на пробное занятие. Подскажите, когда можно?">Записаться</a>
+</header>
+<main>
+<section class="hero" id="home">
+  <div class="sky" id="sky"><div class="tint" id="tint"></div></div>
+  <h1>Во сколько тебе удобно?</h1>
+  <output class="time" id="time" for="hour"></output>
+  <div class="say"><p id="say" aria-live="polite"></p><a class="btn" href="#calc" id="toCalc">Собрать абонемент</a></div>
+  <div class="dial">
+    <div class="when seg" id="when"><button aria-pressed="true">Будни</button><button aria-pressed="false">Выходные</button></div>
+    <input type="range" id="hour" min="0" max="24" step="0.5" aria-label="Время тренировки">
+    <div class="ticks" aria-hidden="true"><span>00</span><span>03</span><span>06</span><span>09</span><span>12</span><span>15</span><span>18</span><span>21</span><span>24</span></div>
+  </div>
+</section>
+
+<section class="calc" id="calc">
+  <h2>Собери свой <span class="pill">абонемент</span></h2>
+  <div class="grid">
+    <div>
+      <h3>Какой нужен</h3><div class="types" id="types"></div>
+      <h3>На какой срок</h3><div class="terms" id="terms"></div>
+      <p class="small">Обычные цены без акций. Действующие скидки подскажут в WhatsApp.</p>
+    </div>
+    <div class="ticket" aria-live="polite">
+      <div class="what" id="what"></div><div class="sum" id="sum"></div><div class="per" id="per"></div><div class="save" id="save"></div>
+      <ul id="perks"></ul><a class="btn" id="buy">Оформить в WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<section class="club" id="club">
+  <h2>1200 м² на <span class="pill">трёх этажах</span></h2>
+  <div class="tiles">
+    <div class="tile t1" id="film"><p><span class="pill">Тренажёрный зал</span></p></div>
+    <div class="tile t2"><img data-src="cycle" alt=""><p><span class="pill">Сайкл</span></p></div>
+    <div class="tile t3"><img data-src="yoga" alt=""><p><span class="pill">Йога и пилатес</span></p></div>
+    <div class="tile t4"><img data-src="sauna" alt=""><p><span class="pill">Сауна включена</span></p></div>
+    <div class="tile t5"><p>Два часа парковки бесплатно</p></div>
+  </div>
+</section>
+
+<section class="lady" id="lady">
+  <div><h2>Пять занятий, один абонемент</h2>
+    <p>Женский абонемент включает групповые занятия и безлимитный тренажёрный зал. На год выходит 24&nbsp;000&nbsp;₸ в месяц.</p>
+    <a class="btn" href="#calc" id="toLady">Посчитать женский</a></div>
+  <ul class="moves"><li>Аэростретчинг</li><li>Йога</li><li>Восточные танцы</li><li>Сайкл</li><li>Пилатес</li></ul>
+</section>
+
+<section class="find" id="find">
+  <h2>Ждём на <span class="pill">Коктерек, 141</span></h2>
+  <dl>
+    <div><dt>Часы работы</dt><dd>Пн–Пт 06:00–00:00<br>Сб–Вс 08:00–22:00</dd></div>
+    <div><dt>Где это</dt><dd>Алматы, микрорайон Шугыла, Наурызбайский район</dd></div>
+    <div><dt>Телефон и WhatsApp</dt><dd><a href="tel:+77076456679">+7 707 645 66 79</a></dd></div>
+  </dl>
+  <div class="row"><a class="btn" data-msg="Здравствуйте! У меня вопрос про King Fitness.">Написать в WhatsApp</a><a class="btn line" target="_blank" rel="noopener" href="https://2gis.kz/almaty/firm/70000001093687645">Маршрут в 2ГИС</a></div>
+</section>
+</main>
+<footer>Набросок сайта для King Fitness, Алматы</footer>
+<script>
+// ---------- данные клуба: меняется только этот блок ----------
+const PHONE = "77076456679";
+const OPEN = [[6, 24], [8, 22]];            // будни, выходные
+const DAY_END = 17;                         // до этого часа действует дневной абонемент
+const PHOTO = {                             // id с Unsplash или свой файл, например "img/zal.jpg"
+  morning:"photo-1649068618811-9f3547ef98fc", day:"photo-1540497077202-7c8a3999166f", evening:"photo-1740895307920-0ba63bffc1c9", night:"photo-1606335544665-96055053b5c0",
+  film:"photo-1778828494354-9b717d36dc99", cycle:"photo-1637870473618-8c9fa7d11f0a", yoga:"photo-1761971975651-4fdd4abc200f", sauna:"photo-1785061384075-d5d36581eff5"
+};
+const FILM = "https://videos.pexels.com/video-files/41720370/17874000_1280_720_25fps.mp4";
+const TYPES = {
+  day:  ["Дневной", "С 06:00 до 17:00", {t:17000, 1:20000, 3:54000, 6:99000, 12:180000}],
+  full: ["Полный день", "В любое время работы", {t:22000, 1:25000, 3:69000, 6:120000, 12:219000}],
+  lady: ["Женский", "Зал и групповые занятия", {1:30000, 3:78000, 6:150000, 12:288000}],
+  stud: ["Студенческий", "Безлимит на месяц", {1:23000}]
+};
+const TERMS = [["t","12 тренировок"],["1","1 месяц"],["3","3 месяца"],["6","6 месяцев"],["12","12 месяцев"]];
+const PERKS = {t:["10 дней за 3 000 ₸",0], 1:["10 дней за 3 000 ₸",0], 3:["7 дней",1], 6:["14 дней",3], 12:["1 месяц",5]};
+// --------------------------------------------------------------
+const $ = id => document.getElementById(id), $$ = s => [...document.querySelectorAll(s)];
+const el = (t, s, c) => { const e = document.createElement(t); if (s) e.textContent = s; if (c) e.className = c; return e; };
+const pic = (p, w) => p.startsWith("photo-") ? `https://images.unsplash.com/${p}?auto=format&fit=crop&w=${w}&q=75` : p;
+const wa = (a, m) => { a.href = "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(m); a.target = "_blank"; a.rel = "noopener"; };
+const money = n => n.toLocaleString("ru-RU").replace(/\s/g, "\u00a0") + "\u00a0₸";
+let lost = 0;
+const photo = (i, src) => { i.onerror = () => { i.classList.add("lost"); i.closest(".tile,.sky")?.classList.add("nofoto"); if (++lost === 2) $("note").textContent = "Здесь фото и видео заблокированы. Откройте сайт в Chrome, там они появятся"; }; i.src = src; };
+
+$$("[data-msg]").forEach(a => wa(a, a.dataset.msg));
+$$("[data-src]").forEach(i => photo(i, pic(PHOTO[i.dataset.src], 1100)));
+
+// --- часы
+const SKY = {morning:"#ffb36b", day:"#ffe9a8", evening:"#ff7a2e", night:"#8b3dff"}, sky = {};
+Object.keys(SKY).forEach(k => { const i = el("img"); i.alt = ""; photo(i, pic(PHOTO[k], 1900)); $("sky").prepend(i); sky[k] = i; });
+const almaty = new Date(Date.now() + 5 * 36e5), wknd = [0, 6].includes(almaty.getUTCDay());
+let we = wknd ? 1 : 0, pick = "full";
+const hh = h => String(Math.floor(h)).padStart(2, "0") + ":" + (h % 1 ? "30" : "00");
+const left = n => { const f = Math.floor(n), w = f % 10 === 1 && f !== 11 ? "час" : f % 10 > 1 && f % 10 < 5 && (f < 12 || f > 14) ? "часа" : "часов"; return n < 1 ? "30 минут" : n % 1 ? String(n).replace(".", ",") + " часа" : f + " " + w; };
+function clock() {
+  const h = +$("hour").value, [o, c] = OPEN[we], ok = h >= o && h < c;
+  $("time").textContent = h === 24 ? "00:00" : hh(h);
+  $("hour").style.setProperty("--o", o / 24 * 100 + "%"); $("hour").style.setProperty("--c", c / 24 * 100 + "%");
+  $("hour").setAttribute("aria-valuetext", hh(h));
+  const k = h < 5 || h >= 21 ? "night" : h < 11 ? "morning" : h < 17 ? "day" : "evening";
+  Object.keys(sky).forEach(x => sky[x].classList.toggle("on", x === k)); $("tint").style.background = SKY[k];
+  const s = $("say"); s.replaceChildren();
+  if (!ok) { s.append(el("b", "Закрыто. "), h < o ? `Открываемся в ${hh(o)}.` : "Ждём утром."); return; }
+  pick = h < DAY_END ? "day" : "full";
+  s.append(el("b", "Открыто, "), `до закрытия ${left(c - h)}. `, pick === "day" ? "Хватит дневного абонемента: " : "Подойдёт полный день: ", el("b", "от " + money(TYPES[pick][2][12] / 12)), " в месяц, если взять на год.");
+}
+$("hour").value = (() => { const h = almaty.getUTCHours(), [o, c] = OPEN[we]; return h >= o && h < c - 1 ? h : 19; })();
+$("hour").oninput = clock;
+$("when").querySelectorAll("button").forEach((b, i) => { b.setAttribute("aria-pressed", i === we); b.onclick = () => { we = i; $("when").querySelectorAll("button").forEach((x, j) => x.setAttribute("aria-pressed", i === j)); clock(); }; });
+clock();
+
+// --- калькулятор
+let type = "full", term = "12";
+const tb = {}, mb = {};
+Object.entries(TYPES).forEach(([k, [n, d]]) => { const b = el("button"); b.append(el("b", n), el("span", d)); b.onclick = () => { type = k; draw(); }; $("types").append(b); tb[k] = b; });
+TERMS.forEach(([k, n]) => { const b = el("button", n); b.onclick = () => { term = k; draw(); }; $("terms").append(b); mb[k] = b; });
+function draw() {
+  const [name, desc, P] = TYPES[type]; if (!P[term]) term = "1";
+  for (const k in tb) tb[k].setAttribute("aria-pressed", k === type);
+  for (const k in mb) { mb[k].setAttribute("aria-pressed", k === term); mb[k].disabled = !P[k]; }
+  const n = +term || 1, price = P[term], label = TERMS.find(t => t[0] === term)[1];
+  $("what").textContent = name + ", " + label; $("sum").textContent = money(price);
+  $("per").textContent = term === "t" ? "Около " + money(Math.round(price / 12 / 10) * 10) + " за тренировку" : n > 1 ? money(Math.round(price / n)) + " в месяц" : "Безлимит на месяц";
+  const sv = n > 1 ? P[1] * n - price : 0; $("save").hidden = !sv; $("save").style.display = sv ? "" : "none"; $("save").textContent = "Дешевле помесячной оплаты на " + money(sv);
+  const [fr, gs] = PERKS[term], rows = [["Когда можно", type === "day" ? "06:00–17:00" : "Весь день"], ["Сауна", "Включена"], ["Заморозка", fr]];
+  if (gs) rows.push(["Гостевые визиты", String(gs)]); if (type === "lady") rows.push(["Групповые", "Включены"]);
+  $("perks").replaceChildren(...rows.map(([a, b]) => { const li = el("li"); li.append(el("span", a), el("b", b)); return li; }));
+  wa($("buy"), `Здравствуйте! Хочу оформить абонемент в King Fitness: ${name.toLowerCase()}, ${label}. На сайте цена ${money(price)}, всё верно?`);
+}
+draw();
+$("toCalc").addEventListener("click", () => { type = pick; draw(); });
+$("toLady").addEventListener("click", () => { type = "lady"; draw(); });
+
+// --- видео в зале
+{
+  const box = $("film"), i = el("img"); i.alt = ""; photo(i, pic(PHOTO.film, 1400)); box.prepend(i);
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const v = el("video"); v.muted = v.loop = v.playsInline = true; v.preload = "none"; v.src = FILM; v.style.opacity = 0; v.style.transition = "opacity .8s"; i.after(v);
+    new IntersectionObserver(([e]) => e.isIntersecting ? v.play().then(() => v.style.opacity = 1).catch(() => {}) : v.pause()).observe(box);
+  }
+}
+// --- шапка и меню
+const secs = $$("section[id]"), navs = $$("nav a"); let busy = false;
+const move = () => { busy = false; $("top").classList.toggle("solid", scrollY > 50); let at = ""; secs.forEach(s => { if (s.getBoundingClientRect().top <= innerHeight * .4) at = s.id; }); if (scrollY + innerHeight >= document.documentElement.scrollHeight - 4) at = "find"; navs.forEach(a => a.classList.toggle("on", a.hash === "#" + at)); };
+addEventListener("scroll", () => { if (!busy) { busy = true; requestAnimationFrame(move); } }, {passive: true}); move();
+$$('a[href^="#"]').forEach(a => a.addEventListener("click", e => { e.preventDefault(); document.querySelector(a.getAttribute("href")).scrollIntoView(); }));
+</script>
+</body>
+</html>
